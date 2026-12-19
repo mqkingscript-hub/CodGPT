@@ -1,0 +1,6 @@
+{
+  "name": "CodGPT",
+  "description": "Red and black AI coding assistant featuring streaming chat, four AI modes, Khmer and English support, Monaco code editor, live HTML/CSS/JS preview, web search, voice input/output, and ZIP project exports.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
