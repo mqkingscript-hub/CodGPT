@@ -7,6 +7,7 @@ import type {
   UserSettings,
 } from '../types/codgpt';
 import { AI_MODES, UI_TEXT } from '../utils/i18n';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsModalProps {
   open: boolean;
@@ -217,6 +218,8 @@ export function SettingsModal({
             </div>
 
             <div className="flex flex-wrap gap-2">
+              <PWAInstallButton language={lang} />
+
               <button
                 type="button"
                 onClick={onExportActiveMarkdown}

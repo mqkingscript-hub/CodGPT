@@ -189,10 +189,40 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(path.join(distDir, 'index.html'));
 
   if (!isProd) {
+    process.env.DISABLE_HMR = 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        watch: null,
+      },
       appType: 'spa',
     });
+
+    // Vite 8 still attempts a WebSocket connection on port 24678 inside /@vite/client
+    // in middleware mode; short-circuit the WS transport so no WebSocket or
+    // SendBeforeConnectError fires in Cloud Run previews.
+    app.get('/@vite/client', async (_req: Request, res: Response, next) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (!result) {
+          next();
+          return;
+        }
+        const patched = result.code
+          .replace(
+            'await wsTransport.connect(handlers);',
+            'return; /* CodGPT: HMR WebSocket disabled in server middleware mode */'
+          )
+          .replace('wsTransport.send(data);', 'return;');
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.send(patched);
+      } catch (err) {
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     app.use(express.static(distDir));

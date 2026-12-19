@@ -1,0 +1,26 @@
+appId: com.codgpt.desktop
+productName: CodGPT
+copyright: Copyright © 2026 CodGPT
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+win:
+  icon: electron/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CodGPT
+portable:
+  artifactName: CodGPT-Portable.exe

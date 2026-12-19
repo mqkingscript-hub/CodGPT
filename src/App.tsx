@@ -9,6 +9,8 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BrandLogo } from './components/BrandLogo';
 import { ChatView } from './components/ChatView';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { SettingsModal } from './components/SettingsModal';
 import { Sidebar } from './components/Sidebar';
 import { WorkspacePanel } from './components/WorkspacePanel';
@@ -881,6 +883,8 @@ export default function App() {
               </button>
             )}
 
+            <PWAInstallButton language={lang} compact />
+
             <button
               type="button"
               onClick={() => setWorkspaceOpen((v) => !v)}
@@ -988,6 +992,8 @@ export default function App() {
         onExportActiveMarkdown={handleExportActiveMarkdown}
         onClearAllChats={handleClearAllChats}
       />
+
+      <OfflineIndicator language={lang} />
     </div>
   );
 }
