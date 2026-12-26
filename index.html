@@ -1,28 +1,718 @@
-<!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CodGPT — AI Coding Assistant</title>
-    <meta name="description" content="Red and black AI coding assistant featuring streaming chat, four AI modes, Khmer and English support, Monaco code editor, live HTML/CSS/JS preview, web search, voice input/output, and ZIP project exports." />
-    <meta property="og:title" content="CodGPT — AI Coding Assistant" />
-    <meta property="og:description" content="Build, debug, and preview code with CodGPT — featuring Fast, Smart, Advanced, and Debug AI modes, Monaco Editor, and bilingual Khmer/English support." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#060608" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="CodGPT" />
-    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-[#060608] text-[#f4f4f5] antialiased selection:bg-red-700/60 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMON X | Cyber Security</title>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600;700&display=swap');
+
+:root {
+ --red:#ff123d;
+ --bg:#080809;
+ --panel:#111114;
+ --border:#29292e;
+ --text:#eeeeef;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Rajdhani',sans-serif;
+ min-height:100vh;
+}
+
+header{
+ height:70px;
+ background:#0d0d10;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 25px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ font-family:Orbitron;
+ font-size:23px;
+ font-weight:800;
+ color:var(--red);
+ letter-spacing:3px;
+}
+
+.status{
+ color:#ff3658;
+ font-size:14px;
+}
+
+.layout{
+ display:flex;
+ min-height:calc(100vh - 70px);
+}
+
+.sidebar{
+ width:235px;
+ background:#0c0c0f;
+ border-right:1px solid var(--border);
+ padding:25px 15px;
+ flex-shrink:0;
+}
+
+.sidebar h3{
+ color:#666;
+ font-family:Orbitron;
+ font-size:11px;
+ margin:20px 10px;
+}
+
+.nav{
+ width:100%;
+ border:1px solid transparent;
+ background:transparent;
+ color:#aaa;
+ text-align:left;
+ padding:13px;
+ margin-bottom:7px;
+ border-radius:8px;
+ font-size:16px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.nav:hover,.nav.active{
+ background:#251015;
+ color:white;
+ border-color:#63202d;
+}
+
+.nav.active{
+ color:var(--red);
+}
+
+main{
+ flex:1;
+ padding:30px;
+ min-width:0;
+}
+
+.title{
+ font-family:Orbitron;
+ font-size:25px;
+ margin-bottom:8px;
+}
+
+.subtitle{color:#777;margin-bottom:25px}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:15px;
+ margin-bottom:25px;
+}
+
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px;
+}
+
+.card small{color:#888}
+.card h2{
+ font-family:Orbitron;
+ color:var(--red);
+ font-size:25px;
+ margin-top:12px;
+}
+
+.workspace{
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:18px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:22px;
+ min-width:0;
+}
+
+.panel h3{
+ font-family:Orbitron;
+ font-size:14px;
+ margin-bottom:20px;
+ color:#ff3658;
+}
+
+input{
+ width:100%;
+ background:#08080a;
+ border:1px solid #333;
+ color:white;
+ padding:13px;
+ border-radius:7px;
+ outline:none;
+ margin-bottom:12px;
+ font-size:15px;
+}
+
+input:focus{border-color:var(--red)}
+
+button.action{
+ background:var(--red);
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button.action:hover{background:#c80029}
+
+.result{
+ background:#08080a;
+ border:1px solid #29292e;
+ padding:15px;
+ border-radius:8px;
+ margin-top:15px;
+ color:#aaa;
+ min-height:55px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.terminal{
+ background:#050506;
+ border:1px solid #332027;
+ border-radius:10px;
+ margin-top:20px;
+ padding:18px;
+}
+
+.terminal h3{
+ color:var(--red);
+ font-family:Orbitron;
+ margin-bottom:12px;
+}
+
+#terminalOutput{
+ height:190px;
+ overflow-y:auto;
+ color:#ff506b;
+ font-family:monospace;
+ font-size:13px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.terminalInput{
+ display:flex;
+ gap:10px;
+ margin-top:12px;
+}
+
+.terminalInput input{margin:0}
+
+.toolPage{display:none}
+.toolPage.active{display:block}
+
+.toolGrid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+
+.toolCard{
+ background:#111114;
+ border:1px solid #29292e;
+ border-radius:10px;
+ padding:20px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.toolCard:hover{
+ border-color:var(--red);
+ transform:translateY(-3px);
+}
+
+.toolCard h3{color:var(--red);margin-bottom:10px}
+.toolCard p{color:#888;font-size:14px}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#555;
+ border-top:1px solid var(--border);
+ margin-top:30px;
+}
+
+@media(max-width:800px){
+ .layout{display:block}
+ .sidebar{
+  width:100%;
+  display:flex;
+  overflow-x:auto;
+  padding:10px;
+  gap:5px;
+  border-right:0;
+  border-bottom:1px solid var(--border);
+ }
+ .sidebar h3{display:none}
+ .nav{white-space:nowrap;width:auto;margin:0}
+ .workspace{grid-template-columns:1fr}
+ main{padding:18px}
+ header{padding:0 15px}
+ .logo{font-size:18px}
+}
+
+@media(max-width:400px){
+ .status{font-size:11px}
+ .title{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">☠ DEMON X</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h3>MAIN MENU</h3>
+
+<button class="nav active" onclick="showPage('dashboard',this)">◈ Dashboard</button>
+<button class="nav" onclick="showPage('scanner',this)">⌕ URL Scanner</button>
+<button class="nav" onclick="showPage('dns',this)">◉ DNS Lookup</button>
+<button class="nav" onclick="showPage('ip',this)">◎ IP Lookup</button>
+<button class="nav" onclick="showPage('ssl',this)">♙ SSL Checker</button>
+<button class="nav" onclick="showPage('file',this)">▣ File Analyzer</button>
+<button class="nav" onclick="showPage('terminal',this)">⌨ Terminal</button>
+
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="toolPage active">
+
+<h1 class="title">DARK DASHBOARD</h1>
+<p class="subtitle">Welcome to DEMON X Cyber Security Center.</p>
+
+<div class="cards">
+ <div class="card">
+  <small>SYSTEM STATUS</small>
+  <h2>ONLINE</h2>
+ </div>
+
+ <div class="card">
+  <small>TOOLS</small>
+  <h2>06</h2>
+ </div>
+
+ <div class="card">
+  <small>SCAN HISTORY</small>
+  <h2 id="scanCount">00</h2>
+ </div>
+</div>
+
+<div class="workspace">
+
+<div class="panel">
+<h3>QUICK WEBSITE CHECK</h3>
+
+<input id="quickUrl" placeholder="https://example.com">
+
+<button class="action" onclick="quickCheck()">ANALYZE WEBSITE</button>
+
+<div class="result" id="quickResult">
+Waiting for target...
+</div>
+</div>
+
+<div class="panel">
+<h3>SECURITY NOTICE</h3>
+<p style="color:#999;line-height:2">
+DEMON X V1<br>
+Cybersecurity Tools<br>
+Safe Analysis Mode<br>
+Browser-based utilities
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- URL SCANNER -->
+
+<section id="scanner" class="toolPage">
+
+<h1 class="title">URL SCANNER</h1>
+<p class="subtitle">Basic URL analysis and safety checks.</p>
+
+<div class="panel">
+<h3>WEBSITE ANALYZER</h3>
+
+<input id="scanUrl" placeholder="https://example.com">
+
+<button class="action" onclick="scanWebsite()">START SCAN</button>
+
+<div class="result" id="scanResult">Ready to analyze...</div>
+</div>
+
+</section>
+
+<!-- DNS -->
+
+<section id="dns" class="toolPage">
+
+<h1 class="title">DNS LOOKUP</h1>
+<p class="subtitle">Check public DNS records.</p>
+
+<div class="panel">
+<h3>DNS RESOLVER</h3>
+
+<input id="dnsDomain" placeholder="example.com">
+
+<button class="action" onclick="dnsLookup()">LOOKUP DNS</button>
+
+<div class="result" id="dnsResult">Waiting...</div>
+</div>
+
+</section>
+
+<!-- IP -->
+
+<section id="ip" class="toolPage">
+
+<h1 class="title">IP LOOKUP</h1>
+<p class="subtitle">View public IP information.</p>
+
+<div class="panel">
+<h3>IP INFORMATION</h3>
+
+<input id="ipAddress" placeholder="Enter public IP or leave blank">
+
+<button class="action" onclick="ipLookup()">SEARCH IP</button>
+
+<div class="result" id="ipResult">Waiting...</div>
+</div>
+
+</section>
+
+<!-- SSL -->
+
+<section id="ssl" class="toolPage">
+
+<h1 class="title">SSL CHECKER</h1>
+<p class="subtitle">Check whether a URL uses HTTPS.</p>
+
+<div class="panel">
+<h3>HTTPS STATUS CHECK</h3>
+
+<input id="sslUrl" placeholder="https://example.com">
+
+<button class="action" onclick="sslCheck()">CHECK SSL</button>
+
+<div class="result" id="sslResult">Waiting...</div>
+</div>
+
+</section>
+
+<!-- FILE -->
+
+<section id="file" class="toolPage">
+
+<h1 class="title">FILE ANALYZER</h1>
+<p class="subtitle">Inspect file metadata locally in your browser.</p>
+
+<div class="panel">
+<h3>SELECT FILE</h3>
+
+<input type="file" id="fileInput">
+
+<button class="action" onclick="analyzeFile()">ANALYZE FILE</button>
+
+<div class="result" id="fileResult">No file selected.</div>
+</div>
+
+</section>
+
+<!-- TERMINAL -->
+
+<section id="terminal" class="toolPage">
+
+<h1 class="title">DEMON TERMINAL</h1>
+<p class="subtitle">Safe local terminal simulator.</p>
+
+<div class="terminal">
+
+<h3>☠ DEMON X TERMINAL</h3>
+
+<div id="terminalOutput">
+DEMON X TERMINAL V1
+System initialized...
+Type help to see commands.
+</div>
+
+<div class="terminalInput">
+<input id="commandInput" placeholder="Enter command...">
+<button class="action" onclick="runCommand()">RUN</button>
+</div>
+
+</div>
+</section>
+
+<footer>
+DEMON X © 2026 | CYBER SECURITY CENTER
+</footer>
+
+</main>
+</div>
+
+<script>
+
+let scans=0;
+
+function showPage(page,button){
+ document.querySelectorAll('.toolPage').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(page).classList.add('active');
+
+ document.querySelectorAll('.nav').forEach(n=>{
+  n.classList.remove('active');
+ });
+ button.classList.add('active');
+}
+
+function validUrl(value){
+ try{
+  const url=new URL(value);
+  return ['http:','https:'].includes(url.protocol) ? url : null;
+ }catch{
+  return null;
+ }
+}
+
+function quickCheck(){
+ const value=document.getElementById('quickUrl').value.trim();
+ const result=document.getElementById('quickResult');
+ const url=validUrl(value);
+
+ if(!url){
+  result.textContent='ERROR: Enter a valid HTTP or HTTPS URL.';
+  return;
+ }
+
+ scans++;
+ document.getElementById('scanCount').textContent=scans;
+
+ result.textContent=
+ `URL: ${url.href}\n`+
+ `Protocol: ${url.protocol}\n`+
+ `Hostname: ${url.hostname}\n`+
+ `Port: ${url.port || 'Default'}\n`+
+ `HTTPS: ${url.protocol==='https:'?'YES':'NO'}\n\n`+
+ `Basic URL analysis completed.`;
+}
+
+function scanWebsite(){
+ const url=validUrl(document.getElementById('scanUrl').value.trim());
+ const result=document.getElementById('scanResult');
+
+ if(!url){
+  result.textContent='Invalid URL.';
+  return;
+ }
+
+ scans++;
+ document.getElementById('scanCount').textContent=scans;
+
+ const warnings=[];
+
+ if(url.protocol!=='https:') warnings.push('Website does not use HTTPS.');
+ if(url.username || url.password) warnings.push('URL contains embedded credentials.');
+ if(url.href.length>200) warnings.push('Unusually long URL.');
+
+ result.textContent=
+ `TARGET: ${url.hostname}\n`+
+ `PROTOCOL: ${url.protocol}\n`+
+ `PORT: ${url.port || 'Default'}\n\n`+
+ (warnings.length ? warnings.join('\n') : 'No basic URL warnings detected.')+
+ '\n\nNote: This is a basic URL check, not a full vulnerability scan.';
+}
+
+async function dnsLookup(){
+ const domain=document.getElementById('dnsDomain').value.trim();
+ const result=document.getElementById('dnsResult');
+
+ if(!/^(?=.{1,253}$)([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/.test(domain)){
+  result.textContent='Enter a valid domain name.';
+  return;
+ }
+
+ result.textContent='Resolving DNS...';
+
+ try{
+  const types=['A','AAAA','MX','NS','TXT'];
+  const records=[];
+
+  for(const type of types){
+   const response=await fetch(
+    `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=${type}`
+   );
+
+   if(!response.ok) throw new Error('DNS service unavailable');
+
+   const data=await response.json();
+   const answers=(data.Answer||[]).map(a=>a.data);
+
+   records.push(`${type}:\n${answers.length?answers.join('\n'):'No records found'}`);
+  }
+
+  result.textContent=records.join('\n\n');
+
+  scans++;
+  document.getElementById('scanCount').textContent=scans;
+
+ }catch(error){
+  result.textContent='DNS lookup failed: '+error.message;
+ }
+}
+
+async function ipLookup(){
+ let ip=document.getElementById('ipAddress').value.trim();
+ const result=document.getElementById('ipResult');
+
+ result.textContent='Looking up IP information...';
+
+ try{
+  const endpoint=ip
+   ? `https://ipwho.is/${encodeURIComponent(ip)}`
+   : 'https://ipwho.is/';
+
+  const response=await fetch(endpoint);
+  const data=await response.json();
+
+  if(!data.success) throw new Error(data.message||'Lookup failed');
+
+  result.textContent=
+  `IP: ${data.ip}\n`+
+  `Country: ${data.country}\n`+
+  `Region: ${data.region}\n`+
+  `City: ${data.city}\n`+
+  `ISP: ${data.connection?.isp||'Unknown'}\n`+
+  `Organization: ${data.connection?.org||'Unknown'}\n`+
+  `Timezone: ${data.timezone?.id||'Unknown'}`;
+
+  scans++;
+  document.getElementById('scanCount').textContent=scans;
+
+ }catch(error){
+  result.textContent='IP lookup failed: '+error.message;
+ }
+}
+
+function sslCheck(){
+ const url=validUrl(document.getElementById('sslUrl').value.trim());
+ const result=document.getElementById('sslResult');
+
+ if(!url){
+  result.textContent='Invalid URL.';
+  return;
+ }
+
+ result.textContent=
+ `HOST: ${url.hostname}\n`+
+ `HTTPS: ${url.protocol==='https:'?'ENABLED':'NOT ENABLED'}\n`+
+ `PORT: ${url.port||'Default'}\n\n`+
+ (url.protocol==='https:'
+ ? 'The URL uses HTTPS. Certificate validity and expiry have not been verified.'
+ : 'Warning: This URL does not use HTTPS.');
+
+ scans++;
+ document.getElementById('scanCount').textContent=scans;
+}
+
+function analyzeFile(){
+ const file=document.getElementById('fileInput').files[0];
+ const result=document.getElementById('fileResult');
+
+ if(!file){
+  result.textContent='Please select a file.';
+  return;
+ }
+
+ const size=(file.size/1024).toFixed(2);
+
+ result.textContent=
+ `NAME: ${file.name}\n`+
+ `SIZE: ${size} KB\n`+
+ `TYPE: ${file.type||'Unknown'}\n`+
+ `LAST MODIFIED: ${new Date(file.lastModified).toLocaleString()}\n\n`+
+ `File metadata analysis completed.\n`+
+ `No malware detection performed.`;
+
+ scans++;
+ document.getElementById('scanCount').textContent=scans;
+}
+
+function terminalPrint(text){
+ const output=document.getElementById('terminalOutput');
+ output.textContent+='\n> '+text;
+ output.scrollTop=output.scrollHeight;
+}
+
+function runCommand(){
+ const input=document.getElementById('commandInput');
+ const command=input.value.trim().toLowerCase();
+
+ if(!command)return;
+
+ terminalPrint(command);
+ input.value='';
+
+ const commands={
+  help:'Available commands: help, about, status, time, clear, tools, version',
+  about:'DEMON X - Cyber Security Dashboard',
+  status:'SYSTEM STATUS: ONLINE',
+  time:'LOCAL TIME: '+new Date().toLocaleString(),
+  tools:'URL Scanner | DNS Lookup | IP Lookup | SSL Checker | File Analyzer',
+  version:'DEMON X V1.0'
+ };
+
+ if(command==='clear'){
+  document.getElementById('terminalOutput').textContent='Terminal cleared.';
+ }else if(commands[command]){
+  terminalPrint(commands[command]);
+ }else{
+  terminalPrint('Unknown command. Type help.');
+ }
+}
+
+document.getElementById('commandInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')runCommand();
+});
+
+</script>
+
+</body>
+</html>
